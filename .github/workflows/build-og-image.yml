@@ -1,0 +1,29 @@
+name: build-og-image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decode og-image.png from base64
+        run: |
+          base64 -d og-image.b64 > og-image.png
+          file og-image.png
+          python3 -c "import struct; d=open('og-image.png','rb').read(24); print('png size:', struct.unpack('>II', d[16:24]))"
+
+      - name: Commit og-image.png and remove scaffolding
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q og-image.b64
+          git rm -q .github/workflows/build-og-image.yml
+          git add og-image.png
+          git commit -m "Add og-image.png (1200x630) for link previews"
+          git push
