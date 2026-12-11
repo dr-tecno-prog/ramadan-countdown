@@ -168,6 +168,44 @@ h1{
 .date .sep{color:var(--gold);margin:0 .35rem}
 .note{margin:8px 0 0;font-size:.78rem;line-height:1.8;color:var(--muted)}
 [hidden]{display:none!important}
+/* ---- footer: greeting + signature ---- */
+.site-footer{
+  margin:22px auto 2px;
+  text-align:center;
+}
+.f-orn{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  justify-content:center;
+  width:112px;
+  margin:0 auto 11px;
+  color:var(--gold);
+  opacity:.5;
+}
+.f-orn::before,.f-orn::after{content:"";height:1px;flex:1}
+.f-orn::before{background:linear-gradient(90deg,transparent,var(--gold))}
+.f-orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.f-orn span{width:5px;height:5px;transform:rotate(45deg);border:1px solid var(--gold)}
+.f-greet{
+  margin:0;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(.95rem,4.2vw,1.06rem);
+  line-height:1.75;
+  color:var(--gold-lt);
+  opacity:.9;
+  text-wrap:balance;
+}
+.f-sign{
+  margin:7px 0 0;
+  font-size:.72rem;
+  font-weight:500;
+  line-height:1.7;
+  color:var(--gold);
+  opacity:.68;
+}
+.f-sign .sep{opacity:.5;margin:0 .34rem}
 @media (min-width:560px){
   .card{max-width:520px}
   .arch{max-width:420px;margin-left:auto;margin-right:auto;padding:34px 22px 32px;border-radius:215px 215px 26px 26px}
@@ -228,6 +266,11 @@ h1{
   <p class="date">8 فبراير 2027<span class="sep">•</span>1 رمضان 1448</p>
   <p class="note">التاريخ متوقع، والبداية الرسمية بتتأكد برؤية الهلال.</p>
   <noscript><p class="note">العداد محتاج JavaScript شغّال في المتصفح.</p></noscript>
+  <footer class="site-footer">
+    <div class="f-orn" aria-hidden="true"><span></span></div>
+    <p class="f-greet">رمضان كريم… كل سنة وأنتم طيبين</p>
+    <p class="f-sign">م. خالد شعبان<span class="sep">|</span>Tech Technology</p>
+  </footer>
 </main>
 
 <script>
